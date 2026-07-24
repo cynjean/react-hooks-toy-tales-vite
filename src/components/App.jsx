@@ -23,6 +23,10 @@ function App() {
 //Define function to add new toy
 const addToy = newToy => 
   setToys(previousToys => [...previousToys, newToy])
+//Define function to donate/delete toy
+const deleteToy =deletedToyId => 
+  setToys(previousToys => 
+    previousToys.filter(toy => toy.id !== deletedToyId))
 
   return (
     <>
@@ -31,7 +35,7 @@ const addToy = newToy =>
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} />
+      <ToyContainer toys={toys} deleteToy={deleteToy} />
     </>
   );
 }
