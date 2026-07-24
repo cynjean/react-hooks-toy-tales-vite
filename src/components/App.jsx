@@ -16,22 +16,18 @@ function App() {
       return r.json()
     })
     .then(setToys)
-    .catch(error => console.log(error))
-  }, []);
-
-
-
-
-
-
+    .catch(error => console.log(error))  }, []);
   function handleClick() {
     setShowForm((showForm) => !showForm);
   }
+//Define function to add new toy
+const addToy = newToy => 
+  setToys(previousToys => [...previousToys, newToy])
 
   return (
     <>
       <Header />
-      {showForm ? <ToyForm /> : null}
+      {showForm ? <ToyForm addToy={addToy} /> : null}
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
