@@ -27,6 +27,11 @@ const addToy = newToy =>
 const deleteToy =deletedToyId => 
   setToys(previousToys => 
     previousToys.filter(toy => toy.id !== deletedToyId))
+//Define function to update likes of a toy 
+const updateToy = updatedToy => {
+  setToys(previousToys => previousToys.map(toy =>
+    toy.id === updatedToy.id ? updatedToy : toy))
+}
 
   return (
     <>
@@ -35,7 +40,7 @@ const deleteToy =deletedToyId =>
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} deleteToy={deleteToy} />
+      <ToyContainer toys={toys} deleteToy={deleteToy} updateToy={updateToy} />
     </>
   );
 }
